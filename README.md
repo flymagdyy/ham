@@ -34,6 +34,7 @@ data/
     abubakr.json            ← حكاية أبو بكر كاملة
     omar.json               ← حكاية عمر كاملة
     uthman.json             ← حكاية عثمان كاملة
+    ali.json                ← حكاية علي كاملة
 media/
   abubakr/
     cover.jpg               ← الغلاف (يظهر في القائمة وداخل المشغّل)

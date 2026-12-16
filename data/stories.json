@@ -38,6 +38,17 @@
       "duration": 107.87,
       "stationCount": 12,
       "status": "ready"
+    },
+    {
+      "id": "ali",
+      "title": "علي بن أبي طالب",
+      "subtitle": "رضي الله عنه",
+      "kicker": "ابن عم النبي ﷺ، ورابع الخلفاء",
+      "excerpt": "ربّاه النبي ﷺ في بيته، ونام في فراشه ليلة الهجرة، وكان حامل الراية في الغزوات، وأعلم الصحابة بالقضاء.",
+      "cover": "media/ali/cover.jpg",
+      "duration": 123.86,
+      "stationCount": 13,
+      "status": "ready"
     }
   ]
 }
