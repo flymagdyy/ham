@@ -698,77 +698,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .station.is-active .station-time { color: var(--clay); }
 
-/* ---------- written story ---------- */
-
-.read-wrap { margin-top: 34px; }
-
-.chapters { display: grid; gap: 26px; }
-
-.chapter h3 {
-  margin: 0 0 8px;
-  font-family: var(--serif);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--ink);
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.chapter h3::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--clay);
-  flex: 0 0 auto;
-  transform: translateY(-4px);
-}
-
-.chapter p {
-  margin: 0 0 12px;
-  font-family: var(--serif);
-  font-size: 19px;
-  line-height: 1.95;
-  color: var(--ink-2);
-}
-
-.chapter p:last-child { margin-bottom: 0; }
-
-.intro-text {
-  font-family: var(--serif);
-  font-size: 19px;
-  line-height: 1.95;
-  color: var(--ink-2);
-  margin: 0 0 26px;
-  padding: 16px 18px;
-  border-radius: var(--radius-sm);
-  background: rgba(253, 249, 241, 0.7);
-  border: 1px solid var(--line-soft);
-}
-
-.credits {
-  margin-top: 30px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  display: grid;
-  gap: 6px;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-
-.sources {
-  margin-top: 14px;
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.9;
-}
-
-.sources b { color: var(--ink-2); font-weight: 600; }
-
 /* ---------- misc ---------- */
 
-.is-error .player-wrap, .is-error .stations-wrap, .is-error .read-wrap { display: none; }
+.is-error .player-wrap, .is-error .stations-wrap { display: none; }
 
 .notice {
   margin: 40px auto;

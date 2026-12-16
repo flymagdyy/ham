@@ -10,9 +10,6 @@
   var playerBox = document.getElementById('player');
   var stationsBox = document.getElementById('stations');
   var stationsWrap = document.getElementById('stationsWrap');
-  var chaptersBox = document.getElementById('chapters');
-  var creditsBox = document.getElementById('credits');
-  var sourcesBox = document.getElementById('sources');
 
   function fmtDur(seconds) {
     var s = Math.max(0, Math.round(seconds || 0));
@@ -88,32 +85,6 @@
     });
   }
 
-  function renderStoryText(story) {
-    if (story.intro) chaptersBox.appendChild(el('p', 'intro-text', story.intro));
-
-    (story.chapters || []).forEach(function (chapter) {
-      var box = el('div', 'chapter');
-      box.appendChild(el('h3', null, chapter.title));
-      (chapter.body || []).forEach(function (p) {
-        box.appendChild(el('p', null, p));
-      });
-      chaptersBox.appendChild(box);
-    });
-
-    var credits = story.credits || {};
-    [credits.narration, credits.art, credits.note].forEach(function (line) {
-      if (line) creditsBox.appendChild(el('p', null, line));
-    });
-    if (!creditsBox.childNodes.length) creditsBox.hidden = true;
-
-    if ((story.sources || []).length) {
-      sourcesBox.appendChild(el('b', null, 'المراجع: '));
-      sourcesBox.appendChild(document.createTextNode(story.sources.join(' · ')));
-    } else {
-      sourcesBox.hidden = true;
-    }
-  }
-
   function fail() {
     document.body.classList.add('is-error');
     headBox.appendChild(el('p', 'notice', 'لم نجد هذه الحكاية. ارجع إلى قائمة الحكايات.'));
@@ -130,7 +101,6 @@
       renderHead(story);
       renderPlayerHead(story);
       var items = renderStations(story);
-      renderStoryText(story);
 
       if (window.HimPlayer) {
         var host = document.createElement('div');
