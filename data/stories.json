@@ -37,7 +37,8 @@
       "cover": "media/uthman/cover.jpg",
       "duration": 107.87,
       "stationCount": 12,
-      "status": "ready"
+      "status": "ready",
+      "coverTall": "media/uthman/cover-tall.jpg"
     },
     {
       "id": "ali",
