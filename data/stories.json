@@ -94,6 +94,17 @@
       "duration": 96.85,
       "stationCount": 11,
       "status": "ready"
+    },
+    {
+      "id": "zubayr",
+      "title": "الزبير بن العوّام",
+      "subtitle": "رضي الله عنه",
+      "kicker": "حواريّ رسول الله ﷺ",
+      "excerpt": "ابن عمّة النبي ﷺ، وأحد العشرة المبشّرين بالجنة. رجع عن القتال في الفتنة حين ذُكّر، فقُتل غدرًا.",
+      "cover": "media/zubayr/cover.jpg",
+      "duration": 87.86,
+      "stationCount": 10,
+      "status": "ready"
     }
   ]
 }

@@ -39,6 +39,7 @@ data/
     bilal.json              ← حكاية بلال كاملة
     saad.json               ← حكاية سعد كاملة
     abuubayda.json          ← حكاية أبو عبيدة كاملة
+    zubayr.json             ← حكاية الزبير كاملة
 media/
   abubakr/
     cover.jpg               ← الغلاف (يظهر في القائمة وداخل المشغّل)
