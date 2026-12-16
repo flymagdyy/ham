@@ -27,6 +27,17 @@
       "stationCount": 11,
       "status": "ready",
       "coverTall": "media/omar/cover-tall.jpg"
+    },
+    {
+      "id": "uthman",
+      "title": "عثمان بن عفان",
+      "subtitle": "رضي الله عنه",
+      "kicker": "ذو النورين، وجامع الأمة على مصحف واحد",
+      "excerpt": "تاجرٌ من مكة أنفق ماله في سبيل الله، جمع الأمة على مصحفٍ واحد، وقُتل في بيته وهو يقرأ القرآن، وقد رفض أن يرفع سيفًا في وجه مسلم.",
+      "cover": "media/uthman/cover.jpg",
+      "duration": 107.87,
+      "stationCount": 12,
+      "status": "ready"
     }
   ]
 }
