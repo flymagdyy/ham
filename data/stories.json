@@ -49,6 +49,17 @@
       "duration": 123.86,
       "stationCount": 13,
       "status": "ready"
+    },
+    {
+      "id": "khalid",
+      "title": "خالد بن الوليد",
+      "subtitle": "رضي الله عنه",
+      "kicker": "سيف الله المسلول",
+      "excerpt": "كان أشد الناس على المسلمين في أُحد، ثم صار سيفًا مسلولًا في أيديهم؛ من مؤتة إلى اليمامة إلى اليرموك، ومات على فراشه.",
+      "cover": "media/khalid/cover.jpg",
+      "duration": 100.35,
+      "stationCount": 11,
+      "status": "ready"
     }
   ]
 }
