@@ -161,14 +161,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   gap: 6px;
 }
 
-.hero-kicker {
-  margin: 0;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: #f2d9a9;
-  text-shadow: 0 1px 10px rgba(10, 16, 24, 0.6);
-}
-
 .hero-title {
   text-wrap: balance;
   margin: 0;
@@ -183,15 +175,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin: 0;
   font-size: 13px;
   color: rgba(253, 249, 241, 0.82);
-}
-
-.hero-excerpt {
-  text-wrap: balance;
-  margin: 6px 0 0;
-  font-size: 14px;
-  line-height: 1.85;
-  color: rgba(253, 249, 241, 0.9);
-  max-width: 36ch;
 }
 
 .hero-meta {
@@ -414,8 +397,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding-bottom: 4px;
 }
 
-.story-head-block .story-kicker { color: var(--clay); }
-
 .story-head-block .story-title { color: var(--ink); }
 
 .story-head-block .story-sub { color: var(--muted); font-size: 13px; }
@@ -428,8 +409,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: 1px solid var(--line);
   backdrop-filter: none;
 }
-
-.story-kicker { margin: 0; font-size: 11.5px; color: var(--gold-soft); letter-spacing: 0.05em; }
 
 .story-title {
   text-wrap: balance;

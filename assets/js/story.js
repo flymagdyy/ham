@@ -26,12 +26,13 @@
   }
 
   function renderHead(story) {
-    headBox.appendChild(el('p', 'story-kicker', story.kicker || ''));
     headBox.appendChild(el('h1', 'story-title', story.title));
     if (story.subtitle) headBox.appendChild(el('p', 'story-sub', story.subtitle));
 
     var meta = el('div', 'story-meta');
-    meta.appendChild(el('span', 'chip', fmtDur(story.media.audio.duration)));
+    var durChip = el('span', 'chip', fmtDur(story.media.audio.duration));
+    durChip.setAttribute('data-dur', 'story');
+    meta.appendChild(durChip);
     meta.appendChild(el('span', 'chip', (story.stations || []).length + ' محطة'));
     if (story.narrator) meta.appendChild(el('span', 'chip', 'بصوت ' + story.narrator));
     headBox.appendChild(meta);
@@ -114,6 +115,13 @@
       }
       if (player) {
         markStation(items, 0);
+        // The chip follows the audio file, so a re-recorded mp3 shows its own length.
+        player.on('duration', function (e) {
+          var d = e && e.duration;
+          if (!isFinite(d) || d <= 0) return;
+          var nodes = headBox.querySelectorAll('[data-dur]');
+          for (var i = 0; i < nodes.length; i++) nodes[i].textContent = fmtDur(d);
+        });
         player.on('time', function (e) {
           var t = e && typeof e.time === 'number' ? e.time : 0;
           var idx = -1;

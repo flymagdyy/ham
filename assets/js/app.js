@@ -33,9 +33,49 @@
     return 'story.html?id=' + encodeURIComponent(story.id);
   }
 
+  // The duration shown anywhere comes from the audio file itself, not from the
+  // number stored in stories.json: every node carrying data-dur="<id>" is
+  // rewritten as soon as that story's mp3 reports its length.
+  function durNode(story, cls) {
+    var n = el('span', cls, fmtDur(story.duration));
+    n.setAttribute('data-dur', story.id);
+    return n;
+  }
+
+  function audioSrc(story) {
+    return story.audio || ('media/' + story.id + '/narration.mp3');
+  }
+
+  function setDur(id, seconds) {
+    var txt = fmtDur(seconds);
+    var nodes = document.querySelectorAll('[data-dur="' + id + '"]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = txt;
+  }
+
+  // Each story's mp3 is asked for its header in parallel: a metadata-only range
+  // request of a few KB. Whatever the file says wins over stories.json.
+  function readDurations(list) {
+    list.forEach(function (story) {
+      var probe = document.createElement('audio');
+      var settled = false;
+      probe.preload = 'metadata';
+      function finish() {
+        if (settled) return;
+        settled = true;
+        var d = probe.duration;
+        if (isFinite(d) && d > 0) setDur(story.id, d);
+        probe.removeAttribute('src');
+        try { probe.load(); } catch (e) {}
+      }
+      probe.addEventListener('loadedmetadata', finish);
+      probe.addEventListener('error', finish);
+      probe.src = audioSrc(story);
+    });
+  }
+
   function metaChips(story) {
     var box = el('div', 'hero-meta');
-    box.appendChild(el('span', 'chip', fmtDur(story.duration)));
+    box.appendChild(durNode(story, 'chip'));
     box.appendChild(el('span', 'chip', story.stationCount + ' محطة'));
     box.appendChild(el('span', 'chip', 'حكاية مسموعة'));
     return box;
@@ -53,10 +93,8 @@
 
     var grad = el('div', 'hero-grad');
     var body = el('div', 'hero-body');
-    body.appendChild(el('p', 'hero-kicker', story.kicker || ''));
     body.appendChild(el('h2', 'hero-title', story.title));
     body.appendChild(el('p', 'hero-sub', story.subtitle || ''));
-    body.appendChild(el('p', 'hero-excerpt', story.excerpt || ''));
     body.appendChild(metaChips(story));
 
     var cta = el('span', 'cta');
@@ -82,7 +120,7 @@
     img.loading = 'lazy';
     img.decoding = 'async';
     imgBox.appendChild(img);
-    imgBox.appendChild(el('span', 'card-dur', fmtDur(story.duration)));
+    imgBox.appendChild(durNode(story, 'card-dur'));
 
     var body = el('div', 'card-body');
     body.appendChild(el('h3', 'card-title', story.title));
@@ -117,6 +155,7 @@
       renderHero(list[0]);
       list.forEach(function (story) { cards.appendChild(renderCard(story)); });
       cards.appendChild(renderSoonCard());
+      readDurations(list);
       document.title = data.app && data.app.name
         ? data.app.name + ' — ' + data.app.tagline
         : document.title;

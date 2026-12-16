@@ -177,6 +177,14 @@
 
       function handleLoadedMetadata() {
         api._metadataReady = true;
+        // Trust the file over the number passed in config: a swapped-in mp3 with a
+        // new length must drive the seek bar and the total time on its own.
+        var real = audio.duration;
+        if (isFinite(real) && real > 0) {
+          api._duration = real;
+          roundedDuration = Math.round(real);
+          emit(api, 'duration', { duration: real });
+        }
         seek.max = String(api._duration);
         dur.textContent = fmtTime(roundedDuration);
         applyPendingSeek();
