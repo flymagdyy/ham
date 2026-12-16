@@ -143,6 +143,16 @@
       "status": "ready",
       "stationCount": 32,
       "coverTall": "media/salman/cover-tall.jpg"
+    },
+    {
+      "id": "abudharr",
+      "title": "أبو ذر الغفاري",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/abudharr/cover.jpg",
+      "duration": 523.87,
+      "status": "ready",
+      "stationCount": 29,
+      "coverTall": "media/abudharr/cover-tall.jpg"
     }
   ]
 }
