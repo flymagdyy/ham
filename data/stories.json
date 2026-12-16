@@ -134,6 +134,16 @@
       "status": "ready",
       "stationCount": 18,
       "coverTall": "media/musab/cover-tall.jpg"
+    },
+    {
+      "id": "salman",
+      "title": "سلمان الفارسي",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/salman/cover.jpg",
+      "duration": 489.6,
+      "status": "ready",
+      "stationCount": 32,
+      "coverTall": "media/salman/cover-tall.jpg"
     }
   ]
 }
