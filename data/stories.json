@@ -1,0 +1,32 @@
+{
+  "app": {
+    "name": "حم",
+    "tagline": "حكايات الصحابة",
+    "intro": "حكايات قصيرة عن أصحاب النبي ﷺ، تُسمع في دقائق ومعها نصها مكتوبًا."
+  },
+  "stories": [
+    {
+      "id": "abubakr",
+      "title": "أبو بكر الصديق",
+      "subtitle": "رضي الله عنه",
+      "kicker": "أول من آمن من الرجال",
+      "excerpt": "تاجرٌ من مكة، صاحبُ النبي ﷺ في الغار، وأول خليفة للمسلمين.",
+      "cover": "media/abubakr/cover.jpg",
+      "duration": 115.785,
+      "status": "ready",
+      "stationCount": 17
+    },
+    {
+      "id": "omar",
+      "title": "عمر بن الخطاب",
+      "subtitle": "رضي الله عنه",
+      "kicker": "الفاروق، وأول أمير للمؤمنين",
+      "excerpt": "أشدّ الناس على المسلمين قبل إسلامه، ثم صار عدلًا يمشي على الأرض. من مكة إلى المدينة إلى بيت المقدس.",
+      "cover": "media/omar/cover.jpg",
+      "duration": 114.975,
+      "stationCount": 11,
+      "status": "ready",
+      "coverTall": "media/omar/cover-tall.jpg"
+    }
+  ]
+}

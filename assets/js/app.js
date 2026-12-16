@@ -1,0 +1,125 @@
+(function () {
+  'use strict';
+
+  var featured = document.getElementById('featured');
+  var cards = document.getElementById('cards');
+
+  function fmtDur(seconds) {
+    var s = Math.max(0, Math.round(seconds || 0));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function svgPlay() {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M8 5.5v13l11-6.5z');
+    path.setAttribute('fill', 'currentColor');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function storyHref(story) {
+    return 'story.html?id=' + encodeURIComponent(story.id);
+  }
+
+  function metaChips(story) {
+    var box = el('div', 'hero-meta');
+    box.appendChild(el('span', 'chip', fmtDur(story.duration)));
+    box.appendChild(el('span', 'chip', story.stationCount + ' محطة'));
+    box.appendChild(el('span', 'chip', 'حكاية مسموعة'));
+    return box;
+  }
+
+  function renderHero(story) {
+    var article = el('article', 'hero');
+    var link = el('a', 'hero-link');
+    link.href = storyHref(story);
+
+    var img = el('img', 'hero-img');
+    img.src = story.coverTall || story.cover;
+    img.alt = '';
+    img.decoding = 'async';
+
+    var grad = el('div', 'hero-grad');
+    var body = el('div', 'hero-body');
+    body.appendChild(el('p', 'hero-kicker', story.kicker || ''));
+    body.appendChild(el('h2', 'hero-title', story.title));
+    body.appendChild(el('p', 'hero-sub', story.subtitle || ''));
+    body.appendChild(el('p', 'hero-excerpt', story.excerpt || ''));
+    body.appendChild(metaChips(story));
+
+    var cta = el('span', 'cta');
+    cta.appendChild(svgPlay());
+    cta.appendChild(document.createTextNode('اسمع الحكاية'));
+    body.appendChild(cta);
+
+    link.appendChild(img);
+    link.appendChild(grad);
+    link.appendChild(body);
+    article.appendChild(link);
+    featured.appendChild(article);
+  }
+
+  function renderCard(story) {
+    var a = el('a', 'card');
+    a.href = storyHref(story);
+
+    var imgBox = el('div', 'card-img');
+    var img = el('img');
+    img.src = story.cover;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    imgBox.appendChild(img);
+    imgBox.appendChild(el('span', 'card-dur', fmtDur(story.duration)));
+
+    var body = el('div', 'card-body');
+    body.appendChild(el('h3', 'card-title', story.title));
+    body.appendChild(el('p', 'card-sub', story.subtitle || ''));
+
+    a.appendChild(imgBox);
+    a.appendChild(body);
+    return a;
+  }
+
+  function renderSoonCard() {
+    var box = el('div', 'card card-soon');
+    box.appendChild(el('span', null, '+'));
+    box.appendChild(el('p', null, 'حكايات أخرى في الطريق'));
+    return box;
+  }
+
+  function fail() {
+    document.body.classList.add('is-error');
+    var n = el('p', 'notice', 'لم نتمكن من تحميل الحكايات. جرّب تحديث الصفحة.');
+    featured.appendChild(n);
+  }
+
+  fetch('data/stories.json', { cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('stories.json ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      var list = (data.stories || []).filter(function (s) { return s.status !== 'draft'; });
+      if (!list.length) { fail(); return; }
+      renderHero(list[0]);
+      list.forEach(function (story) { cards.appendChild(renderCard(story)); });
+      cards.appendChild(renderSoonCard());
+      document.title = data.app && data.app.name
+        ? data.app.name + ' — ' + data.app.tagline
+        : document.title;
+    })
+    .catch(fail);
+})();
