@@ -104,6 +104,16 @@
       "status": "ready",
       "stationCount": 25,
       "coverTall": "media/talha/cover-tall.jpg"
+    },
+    {
+      "id": "abdulrahman",
+      "title": "عبد الرحمن بن عوف",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/abdulrahman/cover.jpg",
+      "duration": 217.44,
+      "status": "ready",
+      "stationCount": 17,
+      "coverTall": "media/abdulrahman/cover-tall.jpg"
     }
   ]
 }
