@@ -698,28 +698,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .station.is-active .station-time { color: var(--clay); }
 
-/* ---------- transcript ---------- */
-
-.transcript-wrap { margin-top: 32px; }
-
-.transcript-note {
-  margin: -6px 0 16px;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-
-.transcript p {
-  margin: 0 0 14px;
-  padding-inline-start: 14px;
-  border-inline-start: 2px solid rgba(178, 95, 54, 0.22);
-  font-family: var(--serif);
-  font-size: 19px;
-  line-height: 1.95;
-  color: var(--ink-2);
-}
-
-.transcript p:last-child { margin-bottom: 0; }
-
 /* ---------- written story ---------- */
 
 .read-wrap { margin-top: 34px; }

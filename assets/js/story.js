@@ -10,8 +10,6 @@
   var playerBox = document.getElementById('player');
   var stationsBox = document.getElementById('stations');
   var stationsWrap = document.getElementById('stationsWrap');
-  var transcriptBox = document.getElementById('transcript');
-  var transcriptNote = document.getElementById('transcriptNote');
   var chaptersBox = document.getElementById('chapters');
   var creditsBox = document.getElementById('credits');
   var sourcesBox = document.getElementById('sources');
@@ -90,18 +88,6 @@
     });
   }
 
-  function renderTranscript(story) {
-    var lines = story.transcript || [];
-    if (!lines.length) {
-      transcriptBox.parentNode.hidden = true;
-      return;
-    }
-    transcriptNote.textContent = 'كما يُروى في التسجيل' + (story.narrator ? ' بصوت ' + story.narrator : '') + '.';
-    lines.forEach(function (line) {
-      transcriptBox.appendChild(el('p', null, line));
-    });
-  }
-
   function renderStoryText(story) {
     if (story.intro) chaptersBox.appendChild(el('p', 'intro-text', story.intro));
 
@@ -144,7 +130,6 @@
       renderHead(story);
       renderPlayerHead(story);
       var items = renderStations(story);
-      renderTranscript(story);
       renderStoryText(story);
 
       if (window.HimPlayer) {
