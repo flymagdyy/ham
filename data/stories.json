@@ -50,7 +50,8 @@
       "cover": "media/ali/cover.jpg",
       "duration": 123.86,
       "stationCount": 13,
-      "status": "ready"
+      "status": "ready",
+      "coverTall": "media/ali/cover-tall.jpg"
     },
     {
       "id": "khalid",
