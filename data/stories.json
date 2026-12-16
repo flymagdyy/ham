@@ -62,7 +62,8 @@
       "cover": "media/khalid/cover.jpg",
       "duration": 100.35,
       "stationCount": 11,
-      "status": "ready"
+      "status": "ready",
+      "coverTall": "media/khalid/cover-tall.jpg"
     },
     {
       "id": "bilal",
@@ -73,7 +74,8 @@
       "cover": "media/bilal/cover.jpg",
       "duration": 113.64,
       "stationCount": 14,
-      "status": "ready"
+      "status": "ready",
+      "coverTall": "media/bilal/cover-tall.jpg"
     },
     {
       "id": "saad",
@@ -84,7 +86,8 @@
       "cover": "media/saad/cover.jpg",
       "duration": 106.12,
       "stationCount": 12,
-      "status": "ready"
+      "status": "ready",
+      "coverTall": "media/saad/cover-tall.jpg"
     },
     {
       "id": "abuubayda",
@@ -95,7 +98,8 @@
       "cover": "media/abuubayda/cover.jpg",
       "duration": 96.85,
       "stationCount": 11,
-      "status": "ready"
+      "status": "ready",
+      "coverTall": "media/abuubayda/cover-tall.jpg"
     },
     {
       "id": "zubayr",
@@ -106,7 +110,8 @@
       "cover": "media/zubayr/cover.jpg",
       "duration": 87.86,
       "stationCount": 10,
-      "status": "ready"
+      "status": "ready",
+      "coverTall": "media/zubayr/cover-tall.jpg"
     }
   ]
 }
