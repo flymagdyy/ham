@@ -94,6 +94,16 @@
       "stationCount": 10,
       "status": "ready",
       "coverTall": "media/zubayr/cover-tall.jpg"
+    },
+    {
+      "id": "talha",
+      "title": "طلحة بن عبيد الله",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/talha/cover.jpg",
+      "duration": 298.67,
+      "status": "ready",
+      "stationCount": 25,
+      "coverTall": "media/talha/cover-tall.jpg"
     }
   ]
 }
