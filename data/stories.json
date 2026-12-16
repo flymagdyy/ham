@@ -83,6 +83,17 @@
       "duration": 106.12,
       "stationCount": 12,
       "status": "ready"
+    },
+    {
+      "id": "abuubayda",
+      "title": "أبو عبيدة بن الجراح",
+      "subtitle": "رضي الله عنه",
+      "kicker": "أمين هذه الأمة",
+      "excerpt": "قائد جيوش الشام، وأحد العشرة المبشّرين بالجنة. رفض أن يترك جيشه في الطاعون فمات معهم.",
+      "cover": "media/abuubayda/cover.jpg",
+      "duration": 96.85,
+      "stationCount": 11,
+      "status": "ready"
     }
   ]
 }
