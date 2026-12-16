@@ -6,7 +6,7 @@
    - audio: never touched, so the browser's own Range requests keep working (seeking needs them)
    Bump VERSION when you change the shell files. */
 
-const VERSION = 'ham-v9';
+const VERSION = 'ham-v10';
 
 const SHELL = [
   './',

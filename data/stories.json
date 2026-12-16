@@ -114,6 +114,26 @@
       "status": "ready",
       "stationCount": 17,
       "coverTall": "media/abdulrahman/cover-tall.jpg"
+    },
+    {
+      "id": "muadh",
+      "title": "معاذ بن جبل",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/muadh/cover.jpg",
+      "duration": 272.73,
+      "status": "ready",
+      "stationCount": 20,
+      "coverTall": "media/muadh/cover-tall.jpg"
+    },
+    {
+      "id": "musab",
+      "title": "مصعب بن عمير",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/musab/cover.jpg",
+      "duration": 211.38,
+      "status": "ready",
+      "stationCount": 18,
+      "coverTall": "media/musab/cover-tall.jpg"
     }
   ]
 }
