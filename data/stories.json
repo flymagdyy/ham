@@ -14,7 +14,8 @@
       "cover": "media/abubakr/cover.jpg",
       "duration": 115.785,
       "status": "ready",
-      "stationCount": 17
+      "stationCount": 17,
+      "coverTall": "media/abubakr/cover-tall.jpg"
     },
     {
       "id": "omar",
