@@ -36,6 +36,7 @@ data/
     uthman.json             ← حكاية عثمان كاملة
     ali.json                ← حكاية علي كاملة
     khalid.json             ← حكاية خالد كاملة
+    bilal.json              ← حكاية بلال كاملة
 media/
   abubakr/
     cover.jpg               ← الغلاف (يظهر في القائمة وداخل المشغّل)

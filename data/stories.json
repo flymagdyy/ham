@@ -61,6 +61,17 @@
       "duration": 100.35,
       "stationCount": 11,
       "status": "ready"
+    },
+    {
+      "id": "bilal",
+      "title": "بلال بن رباح",
+      "subtitle": "رضي الله عنه",
+      "kicker": "مؤذّن النبي ﷺ",
+      "excerpt": "عبدٌ من الحبشة عُذّب بالحجارة على صدره فما زاد أن قال: أحد… أحد. فأعتقه أبو بكر، فصار مؤذّن النبي ﷺ.",
+      "cover": "media/bilal/cover.jpg",
+      "duration": 113.64,
+      "stationCount": 14,
+      "status": "ready"
     }
   ]
 }
