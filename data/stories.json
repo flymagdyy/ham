@@ -72,6 +72,17 @@
       "duration": 113.64,
       "stationCount": 14,
       "status": "ready"
+    },
+    {
+      "id": "saad",
+      "title": "سعد بن أبي وقاص",
+      "subtitle": "رضي الله عنه",
+      "kicker": "أول من رمى بسهم في سبيل الله",
+      "excerpt": "من أخوال النبي ﷺ، وأحد العشرة المبشّرين بالجنة، وقائد المسلمين في القادسية، اعتزل الفتنة.",
+      "cover": "media/saad/cover.jpg",
+      "duration": 106.12,
+      "stationCount": 12,
+      "status": "ready"
     }
   ]
 }
