@@ -173,6 +173,16 @@
       "status": "ready",
       "stationCount": 33,
       "coverTall": "media/hudhayfa/cover-tall.jpg"
+    },
+    {
+      "id": "zayd",
+      "title": "زيد بن حارثة",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/zayd/cover.jpg",
+      "duration": 768.91,
+      "status": "ready",
+      "stationCount": 46,
+      "coverTall": "media/zayd/cover-tall.jpg"
     }
   ]
 }
