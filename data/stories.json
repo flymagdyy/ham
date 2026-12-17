@@ -233,6 +233,16 @@
       "status": "ready",
       "stationCount": 73,
       "coverTall": "media/saadmuadh/cover-tall.jpg"
+    },
+    {
+      "id": "khadija",
+      "title": "خديجة بنت خويلد",
+      "subtitle": "رضي الله عنها",
+      "cover": "media/khadija/cover.jpg",
+      "duration": 783.63,
+      "status": "ready",
+      "stationCount": 65,
+      "coverTall": "media/khadija/cover-tall.jpg"
     }
   ]
 }
