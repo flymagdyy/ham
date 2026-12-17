@@ -183,6 +183,16 @@
       "status": "ready",
       "stationCount": 46,
       "coverTall": "media/zayd/cover-tall.jpg"
+    },
+    {
+      "id": "hamza",
+      "title": "حمزة بن عبد المطلب",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/hamza/cover.jpg",
+      "duration": 724.96,
+      "status": "ready",
+      "stationCount": 52,
+      "coverTall": "media/hamza/cover-tall.jpg"
     }
   ]
 }
