@@ -223,6 +223,16 @@
       "status": "ready",
       "stationCount": 62,
       "coverTall": "media/ikrima/cover-tall.jpg"
+    },
+    {
+      "id": "saadmuadh",
+      "title": "سعد بن معاذ",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/saadmuadh/cover.jpg",
+      "duration": 776.13,
+      "status": "ready",
+      "stationCount": 73,
+      "coverTall": "media/saadmuadh/cover-tall.jpg"
     }
   ]
 }
