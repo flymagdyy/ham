@@ -153,6 +153,16 @@
       "status": "ready",
       "stationCount": 29,
       "coverTall": "media/abudharr/cover-tall.jpg"
+    },
+    {
+      "id": "ammar",
+      "title": "عمار بن ياسر",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/ammar/cover.jpg",
+      "duration": 739.06,
+      "status": "ready",
+      "stationCount": 43,
+      "coverTall": "media/ammar/cover-tall.jpg"
     }
   ]
 }
