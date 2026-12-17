@@ -193,6 +193,16 @@
       "status": "ready",
       "stationCount": 52,
       "coverTall": "media/hamza/cover-tall.jpg"
+    },
+    {
+      "id": "jafar",
+      "title": "جعفر بن أبي طالب",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/jafar/cover.jpg",
+      "duration": 774.37,
+      "status": "ready",
+      "stationCount": 59,
+      "coverTall": "media/jafar/cover-tall.jpg"
     }
   ]
 }
