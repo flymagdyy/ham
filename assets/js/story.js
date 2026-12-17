@@ -33,7 +33,9 @@
     var durChip = el('span', 'chip', fmtDur(story.media.audio.duration));
     durChip.setAttribute('data-dur', 'story');
     meta.appendChild(durChip);
-    meta.appendChild(el('span', 'chip', (story.stations || []).length + ' محطة'));
+    if ((story.stations || []).length) {
+      meta.appendChild(el('span', 'chip', story.stations.length + ' محطة'));
+    }
     if (story.narrator) meta.appendChild(el('span', 'chip', 'بصوت ' + story.narrator));
     headBox.appendChild(meta);
   }
