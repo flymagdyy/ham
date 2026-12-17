@@ -253,6 +253,16 @@
       "status": "ready",
       "stationCount": 82,
       "coverTall": "media/ibnmasud/cover-tall.jpg"
+    },
+    {
+      "id": "anas",
+      "title": "أنس بن مالك",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/anas/cover.jpg",
+      "duration": 724.96,
+      "status": "ready",
+      "stationCount": 0,
+      "coverTall": "media/anas/cover-tall.jpg"
     }
   ]
 }

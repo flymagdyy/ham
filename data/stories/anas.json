@@ -1,0 +1,26 @@
+{
+  "id": "anas",
+  "title": "أنس بن مالك",
+  "subtitle": "رضي الله عنه",
+  "kicker": "خادم رسول الله",
+  "excerpt": "غلام من المدينة خدم النبي ﷺ عشر سنين، ودعا له بالمال والولد والعلم، وعاش حتى صار آخر من بقي من أصحابه بالبصرة.",
+  "cover": "media/anas/cover.jpg",
+  "coverTall": "media/anas/cover-tall.jpg",
+  "narrator": "الراوي",
+  "media": {
+    "audio": {
+      "src": "media/anas/narration.mp3",
+      "duration": 724.96
+    }
+  },
+  "stations": [],
+  "transcript": [],
+  "sources": [
+    "صحيح البخاري",
+    "صحيح مسلم",
+    "سيرة ابن هشام",
+    "الطبقات الكبرى — ابن سعد",
+    "الإصابة — ابن حجر",
+    "مسند أحمد"
+  ]
+}
