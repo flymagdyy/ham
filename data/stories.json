@@ -203,6 +203,16 @@
       "status": "ready",
       "stationCount": 59,
       "coverTall": "media/jafar/cover-tall.jpg"
+    },
+    {
+      "id": "kab",
+      "title": "كعب بن مالك",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/kab/cover.jpg",
+      "duration": 803.51,
+      "status": "ready",
+      "stationCount": 75,
+      "coverTall": "media/kab/cover-tall.jpg"
     }
   ]
 }
