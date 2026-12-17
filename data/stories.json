@@ -213,6 +213,16 @@
       "status": "ready",
       "stationCount": 75,
       "coverTall": "media/kab/cover-tall.jpg"
+    },
+    {
+      "id": "ikrima",
+      "title": "عكرمة بن أبي جهل",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/ikrima/cover.jpg",
+      "duration": 719.27,
+      "status": "ready",
+      "stationCount": 62,
+      "coverTall": "media/ikrima/cover-tall.jpg"
     }
   ]
 }
