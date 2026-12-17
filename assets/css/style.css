@@ -306,6 +306,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 14px 12px;
 }
 
+.card-soon.is-wide { align-self: center; }
+
 .card-soon span {
   display: grid;
   place-items: center;

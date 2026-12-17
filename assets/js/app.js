@@ -138,14 +138,21 @@
     return box;
   }
 
-  // The closing tile always sits at the very end of the grid: it fills whatever
-  // cells are left in the last row, so no empty gap ever trails it.
+  // The closing tile always ends the grid: it fills whatever cells are left in
+  // the last row, so no card can ever follow it and no gap trails it.
   function fitSoonCard() {
     var tile = cards.querySelector('.card-soon');
     if (!tile) return;
     var cols = (getComputedStyle(cards).gridTemplateColumns || '').split(' ').filter(Boolean).length || 1;
+    if (cols < 2) {
+      tile.style.gridColumn = '';
+      tile.classList.remove('is-wide');
+      return;
+    }
     var rem = cards.children.length % cols;
-    tile.style.gridColumn = (rem > 1 && cols > 1) ? 'span ' + (cols - rem + 1) : '';
+    var span = rem === 0 ? cols : cols - rem + 1;
+    tile.style.gridColumn = span > 1 ? 'span ' + span : '';
+    tile.classList.toggle('is-wide', span > 1);
   }
 
   function fail() {
