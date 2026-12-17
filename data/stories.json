@@ -163,6 +163,16 @@
       "status": "ready",
       "stationCount": 43,
       "coverTall": "media/ammar/cover-tall.jpg"
+    },
+    {
+      "id": "hudhayfa",
+      "title": "حذيفة بن اليمان",
+      "subtitle": "رضي الله عنه",
+      "cover": "media/hudhayfa/cover.jpg",
+      "duration": 749.43,
+      "status": "ready",
+      "stationCount": 33,
+      "coverTall": "media/hudhayfa/cover-tall.jpg"
     }
   ]
 }
