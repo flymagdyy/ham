@@ -138,6 +138,16 @@
     return box;
   }
 
+  // The closing tile always sits at the very end of the grid: it fills whatever
+  // cells are left in the last row, so no empty gap ever trails it.
+  function fitSoonCard() {
+    var tile = cards.querySelector('.card-soon');
+    if (!tile) return;
+    var cols = (getComputedStyle(cards).gridTemplateColumns || '').split(' ').filter(Boolean).length || 1;
+    var rem = cards.children.length % cols;
+    tile.style.gridColumn = (rem > 1 && cols > 1) ? 'span ' + (cols - rem + 1) : '';
+  }
+
   function fail() {
     document.body.classList.add('is-error');
     var n = el('p', 'notice', 'لم نتمكن من تحميل الحكايات. جرّب تحديث الصفحة.');
@@ -155,6 +165,8 @@
       renderHero(list[0]);
       list.forEach(function (story) { cards.appendChild(renderCard(story)); });
       cards.appendChild(renderSoonCard());
+      fitSoonCard();
+      window.addEventListener('resize', fitSoonCard);
       readDurations(list);
       document.title = data.app && data.app.name
         ? data.app.name + ' — ' + data.app.tagline
