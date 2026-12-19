@@ -9,7 +9,7 @@
   "cover": "media/uthman/cover.jpg",
   "media": {
     "audio": {
-      "src": "media/uthman/narration.mp3",
+      "src": "media/aac/uthman.m4a",
       "duration": 109.47
     }
   },

@@ -9,7 +9,7 @@
   "cover": "media/khalid/cover.jpg",
   "media": {
     "audio": {
-      "src": "media/khalid/narration.mp3",
+      "src": "media/aac/khalid.m4a",
       "duration": 101.95
     }
   },

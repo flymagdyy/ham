@@ -9,7 +9,7 @@
   "cover": "media/ali/cover.jpg",
   "media": {
     "audio": {
-      "src": "media/ali/narration.mp3",
+      "src": "media/aac/ali.m4a",
       "duration": 125.46
     }
   },
