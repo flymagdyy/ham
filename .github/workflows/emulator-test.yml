@@ -1,0 +1,99 @@
+name: android-emulator-test
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: Direct download URL of the APK to test
+        required: true
+        default: https://drive.google.com/uc?export=download&id=1WPcSee6uEPNB6zNtEDQnklU7yjZoy8IA
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Download the APK
+        run: |
+          curl -sSL --fail --retry 3 -o app.apk "${{ github.event.inputs.apk_url }}"
+          ls -l app.apk
+          sha256sum app.apk
+
+      - name: Run on an Android 11 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_3a
+          disable-animations: true
+          script: |
+            set -x
+            adb logcat -c || true
+            adb install -r app.apk
+            adb shell am start -n com.flymagdyy.ham_fly/.MainActivity
+            sleep 15
+            adb exec-out screencap -p > ci-01-list.png
+
+            # افتح الحكاية الأولى (أبو بكر) — البطل فوق
+            adb shell input tap 540 700
+            sleep 10
+            adb exec-out screencap -p > ci-02-story.png
+
+            # دوس التشغيل
+            adb shell input tap 950 1390
+            sleep 8
+            adb exec-out screencap -p > ci-03-playing.png
+
+            echo "=== media session after play ==="
+            adb shell dumpsys media_session > media-1.txt || true
+            grep -iE "state=|position=|PlaybackState|description=" media-1.txt | head -40 || true
+
+            sleep 6
+            echo "=== media session 6s later ==="
+            adb shell dumpsys media_session > media-2.txt || true
+            grep -iE "state=|position=|PlaybackState|description=" media-2.txt | head -40 || true
+
+            # ارجع للقايمة وشوف الشريط الصغير
+            adb shell input keyevent KEYCODE_BACK
+            sleep 5
+            adb exec-out screencap -p > ci-04-list-mini.png
+
+            # اقفل الشاشة وشوف الصوت مكمّل والإشعار موجود
+            adb shell input keyevent KEYCODE_POWER
+            sleep 8
+            adb shell dumpsys media_session > media-3.txt || true
+            grep -iE "state=|position=|PlaybackState" media-3.txt | head -40 || true
+            adb shell dumpsys notification > notif.txt || true
+            grep -iE "com.flymagdyy.ham_fly|AudioService" notif.txt | head -30 || true
+            adb shell input keyevent KEYCODE_POWER
+            sleep 3
+            adb exec-out screencap -p > ci-05-after-lock.png
+
+            echo "=== fatal exceptions ==="
+            adb logcat -d > logcat.txt || true
+            grep -iE "FATAL EXCEPTION|AndroidRuntime|HAM_BG_INIT_FAIL|HAM_TAGGED_SOURCE_FAIL|HAM_PLAIN_SOURCE_FAIL|HAM_FATAL" logcat.txt | head -40 || true
+            echo "=== player errors ==="
+            grep -iE "ExoPlayer|AudioService|just_audio|PlaybackException" logcat.txt | head -40 || true
+
+      - name: Publish the screenshots and logs to the repo
+        if: always()
+        run: |
+          mkdir -p ci
+          cp ci-*.png ci/ 2>/dev/null || true
+          cp media-*.txt notif.txt logcat.txt ci/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ci
+          git commit -m "CI: Android 11 emulator run $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing to commit"
+          git push || echo "push failed"
